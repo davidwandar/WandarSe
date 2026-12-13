@@ -120,6 +120,10 @@ a {
   grid-column: span 5;
 }
 
+.project-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .project-card:nth-child(4),
 .project-card:nth-child(7) {
   background: var(--surface);

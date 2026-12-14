@@ -120,8 +120,15 @@ a {
   grid-column: span 5;
 }
 
-.project-card:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
+@media (width > 760px) {
+  /* With an odd count, share the last row instead of featuring the last project. */
+  .project-grid:has(> :last-child:nth-child(odd)) .project-card:nth-last-child(-n+3) {
+    grid-column: span 4;
+  }
+
+  .project-grid:has(> :last-child:nth-child(odd)) .project-card:nth-last-child(-n+3) .project-title {
+    font-size: min(3.2vw, 3.2rem);
+  }
 }
 
 .project-card:nth-child(4),
@@ -147,6 +154,10 @@ a {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
+}
+
+.project-meta::before {
+  content: counter(list-item, decimal-leading-zero);
 }
 
 .project-meta span:last-child {
